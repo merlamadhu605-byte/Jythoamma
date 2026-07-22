@@ -1,14 +1,238 @@
-<!DOCTYPE html><html><head><meta charset='utf-8'><meta name='viewport' content='width=device-width,initial-scale=1'><title>Happy 21st Birthday Jyothamma</title>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy 21st Birthday Jyothamma ❤️</title>
+
 <style>
-body{margin:0;background:#ffb6d9;font-family:Arial;text-align:center;overflow:hidden}
-.balloon{width:60px;height:80px;border-radius:50%;background:#f66;display:inline-block;margin:8px;cursor:pointer}
-#photo,#msg,#replay{display:none} img{max-width:300px;border-radius:16px}
-</style></head><body><h1>🎉 Pop all 21 balloons 🎉</h1><div id='b'></div>
-<div id='photo'><img src='photo.jpg'><h2>Happy 21st Birthday Jyothamma 🎂</h2></div>
-<div id='msg'></div><button id='replay' onclick='location.reload()'>Replay</button>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+html,body{
+    min-height:100%;
+    overflow-y:auto;
+    overflow-x:hidden;
+    font-family:Arial,sans-serif;
+    background:linear-gradient(180deg,#ffd6e7,#ffc0cb,#ffe6f0);
+    text-align:center;
+}
+
+h1{
+    color:#d81b60;
+    margin:20px;
+    text-shadow:1px 1px 3px white;
+}
+
+#b{
+    display:flex;
+    flex-wrap:wrap;
+    justify-content:center;
+    gap:18px;
+    padding:20px;
+}
+
+.balloon{
+    width:60px;
+    height:80px;
+    border-radius:50%;
+    position:relative;
+    cursor:pointer;
+    animation:float 2.5s ease-in-out infinite;
+    box-shadow:0 8px 15px rgba(0,0,0,.25);
+    transition:.2s;
+}
+
+.balloon:hover{
+    transform:scale(1.1);
+}
+
+.balloon::before{
+    content:"";
+    position:absolute;
+    width:18px;
+    height:18px;
+    background:inherit;
+    bottom:-7px;
+    left:21px;
+    transform:rotate(45deg);
+}
+
+.balloon::after{
+    content:"";
+    position:absolute;
+    width:2px;
+    height:45px;
+    background:#555;
+    top:80px;
+    left:50%;
+}
+
+.balloon:nth-child(7n+1){background:#ff4d6d;}
+.balloon:nth-child(7n+2){background:#4dabf7;}
+.balloon:nth-child(7n+3){background:#51cf66;}
+.balloon:nth-child(7n+4){background:#ffd43b;}
+.balloon:nth-child(7n+5){background:#b197fc;}
+.balloon:nth-child(7n+6){background:#ff922b;}
+.balloon:nth-child(7n){background:#00c9a7;}
+
+@keyframes float{
+0%,100%{transform:translateY(0);}
+50%{transform:translateY(-12px);}
+}
+
+#photo,#msg,#replay{
+display:none;
+}
+
+img{
+width:90%;
+max-width:320px;
+border-radius:20px;
+box-shadow:0 12px 25px rgba(0,0,0,.3);
+margin-top:20px;
+}
+
+#msg{
+max-width:850px;
+margin:25px auto;
+padding:20px;
+background:white;
+border-radius:20px;
+box-shadow:0 10px 25px rgba(0,0,0,.15);
+line-height:1.8;
+font-size:18px;
+text-align:left;
+}
+
+#replay{
+margin:30px;
+padding:12px 35px;
+font-size:18px;
+border:none;
+border-radius:30px;
+background:#ff4081;
+color:white;
+cursor:pointer;
+transition:.3s;
+}
+
+#replay:hover{
+background:#e91e63;
+}
+
+#confetti{
+font-size:30px;
+margin-top:20px;
+animation:pop 1s infinite alternate;
+}
+
+@keyframes pop{
+from{transform:scale(1);}
+to{transform:scale(1.15);}
+}
+</style>
+
+</head>
+
+<body>
+
+<h1>🎉 Pop all 21 Balloons 🎈</h1>
+
+<div id="b"></div>
+
+<div id="photo">
+<img src="photo.jpg" alt="Jyothamma">
+<h2 style="color:#e91e63;margin-top:15px;">🎂 Happy 21st Birthday Jyothamma ❤️</h2>
+<div id="confetti">🎉🎊✨🎈🥳🎂🎁💖</div>
+</div>
+
+<div id="msg"></div>
+
+<button id="replay" onclick="location.reload()">🔄 Replay</button>
+
 <script>
-let c=21,b=document.getElementById('b');
-for(let i=0;i<21;i++){let d=document.createElement('div');d.className='balloon';d.onclick=()=>{d.remove();c--;if(c==0)done();};b.appendChild(d);}
-const text=`Hi Jyo!\nHappy Birthday pandi pilla 🎂\n\nSanskrit sir chaala manchi pani chesaru 2021 September 16 ninnu naa pakkana kurchomani.\n\nNeeku gruthu undho ledho aaroju nenu lunch ki veg biryani teesukuvacha and nee lunch naatho share chesukunnnav and naa lunch ni neetho share chesukunna.\n\nLunch share chesukovadam daggara nundi eeroju dark secrets kooda share chesukuney stage ki vellindhi mana journey.\nHappy Birthday my 5 years gorgeous 😍\n\nMaturity aney oka subject naa life loki vachaka, inni years nuvvey ekkuva unnav rah naa life lo!\n\nMana love language ento telsa? Morning lechi nappati nundi night padukuney varaku iddaraki iddaram roast chesukuntuney untam! Gossips lo manalni minchi vallu leru 😅 Hope our friendship never dies 🥺❤️\n\nOnce again Happy 21st Birthday Jyothamma 🥳🍰`;
-function done(){photo.style.display='block';msg.style.display='block';replay.style.display='inline';let i=0;function t(){if(i<text.length){msg.innerHTML+=text[i]=='\n'?'<br>':text[i];i++;setTimeout(t,30);}}t();}
-</script></body></html>
+
+let c=21;
+let b=document.getElementById("b");
+
+for(let i=0;i<21;i++){
+
+let d=document.createElement("div");
+d.className="balloon";
+
+d.onclick=()=>{
+
+d.style.transform="scale(1.8)";
+d.style.opacity="0";
+
+setTimeout(()=>{
+d.remove();
+c--;
+
+if(c==0)done();
+
+},180);
+
+};
+
+b.appendChild(d);
+
+}
+
+const text=`Hi Jyo!
+
+Happy Birthday pandi pilla 🎂
+
+Sanskrit sir chaala manchi pani chesaru 2021 September 16 ninnu naa pakkana kurchomani.
+
+Neeku gruthu undho ledho aaroju nenu lunch ki veg biryani teesukuvacha and nee lunch naatho share chesukunnnav and naa lunch ni neetho share chesukunna.
+
+Lunch share chesukovadam daggara nundi eeroju dark secrets kooda share chesukuney stage ki vellindhi mana journey.
+
+Happy Birthday my 5 years gorgeous 😍
+
+Maturity aney oka subject naa life loki vachaka, inni years nuvvey ekkuva unnav rah naa life lo!
+
+Mana love language ento telsa? Morning lechi nappati nundi night padukuney varaku iddaraki iddaram roast chesukuntuney untam! Gossips lo manalni minchi vallu leru 😅 Hope our friendship never dies 🥺❤️
+
+Once again Happy 21st Birthday Jyothamma 🥳🍰`;
+
+function done(){
+
+photo.style.display="block";
+msg.style.display="block";
+replay.style.display="inline-block";
+
+let i=0;
+
+function type(){
+
+if(i<text.length){
+
+msg.innerHTML+=text[i]=="\n"?"<br>":text[i];
+
+window.scrollTo({
+top:document.body.scrollHeight,
+behavior:"smooth"
+});
+
+i++;
+
+setTimeout(type,30);
+
+}
+
+}
+
+type();
+
+}
+
+</script>
+
+</body>
+</html>
